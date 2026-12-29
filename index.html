@@ -1,88 +1,273 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jain Ringtones - Official Website</title>
+    <title>Anuj Choudhary — Android Apps on Google Play</title>
+    <meta name="description" content="Official portfolio website for Android apps developed by Anuj Choudhary: Jain Ringtones, Jain Games, Jain Stavan, Rent Tracker, and Water Reminder.">
     <style>
+        :root {
+            --bg: #0b1020;
+            --surface: #131a31;
+            --surface-hover: #1a2342;
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #f3f6ff;
+            --muted: #a6b1cc;
+            --accent: #8b9cff;
+        }
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
         body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #160b30, #43206b);
-            color: white;
-            text-align: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.18), transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.12), transparent 38%),
+                var(--bg);
+            color: var(--text);
             min-height: 100vh;
+            line-height: 1.6;
+        }
+        .wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 48px 20px 64px;
+        }
+        header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 48px;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #c7d2fe;
+            background: rgba(99, 102, 241, 0.16);
+            border: 1px solid rgba(129, 140, 248, 0.35);
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.1rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+        header p {
+            color: var(--muted);
+            font-size: 1.08rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--card-accent, var(--accent));
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            background: var(--surface-hover);
+            border-color: var(--card-accent, var(--accent));
+        }
+        .card-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        .icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 24px;
+            font-size: 26px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            flex-shrink: 0;
         }
-        .container {
-            max-width: 650px;
-            width: 100%;
-            padding: 45px 25px;
-            background: rgba(255,255,255,0.08);
-            border: 1px solid rgba(255,215,128,0.3);
-            border-radius: 24px;
+        .card-category {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--card-accent, var(--accent));
         }
-        h1 {
-            color: #ffd780;
-            font-size: 36px;
+        .card h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            line-height: 1.25;
         }
-        p {
-            color: #e5dff0;
-            line-height: 1.8;
+        .card p {
+            color: var(--muted);
+            font-size: 0.96rem;
+            margin-bottom: 22px;
+            flex-grow: 1;
         }
-        .symbol {
-            font-size: 48px;
-            color: #ffd780;
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
         }
-        .button {
-            display: inline-block;
-            padding: 15px 28px;
-            background: #ffd780;
-            color: #24123d;
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            border-radius: 11px;
+            font-size: 0.92rem;
+            font-weight: 600;
             text-decoration: none;
-            border-radius: 12px;
-            font-weight: bold;
-            margin: 20px 0;
+            transition: opacity 0.2s ease, transform 0.15s ease;
+        }
+        .btn:hover {
+            opacity: 0.9;
+        }
+        .btn-primary {
+            background: var(--card-accent, var(--accent));
+            color: #0b1020;
+        }
+        .btn-ghost {
+            border: 1px solid var(--border);
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.03);
         }
         footer {
-            margin-top: 30px;
-            font-size: 13px;
-            color: #c8bdd9;
+            margin-top: 56px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            color: var(--muted);
+            font-size: 0.9rem;
         }
         footer a {
-            color: #ffd780;
+            color: #c7d2fe;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
 <body>
-    <main class="container">
-        <div class="symbol">ॐ</div>
-        <h1>Jain Ringtones</h1>
-        <h3>Stavan & Navkar</h3>
+    <div class="wrap">
+        <header>
+            <span class="badge">Google Play Developer</span>
+            <h1>Anuj Choudhary Apps</h1>
+            <p>Thoughtful, lightweight Android apps crafted for daily devotion, family learning, property management, and healthy hydration habits.</p>
+        </header>
 
-        <p>Experience the peace and devotion of Jain
-        Stavan, Navkar Mantra and spiritual ringtones.</p>
+        <main class="grid">
+            <article class="card" style="--card-accent: #ffd780;">
+                <div class="card-top">
+                    <div class="icon" aria-hidden="true">ॐ</div>
+                    <div>
+                        <div class="card-category">Music &amp; Audio</div>
+                        <h2>Jain Ringtones</h2>
+                    </div>
+                </div>
+                <p>Offline HD devotional ringtones featuring Navkar Mantra, Jain Stavans, Bhajans, Bhaktamar Stotra, and Mahavir Bhagwan tones.</p>
+                <div class="card-actions">
+                    <a class="btn btn-primary" href="./jain-ringtones/">Visit Page</a>
+                    <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.anuj.ringtones.jainringtones" target="_blank" rel="noopener">Google Play</a>
+                </div>
+            </article>
 
-        <p>Discover devotional sounds and bring
-        spirituality into your everyday life.</p>
+            <article class="card" style="--card-accent: #fb923c;">
+                <div class="card-top">
+                    <div class="icon" aria-hidden="true">🎮</div>
+                    <div>
+                        <div class="card-category">Educational Games</div>
+                        <h2>Jain Games</h2>
+                    </div>
+                </div>
+                <p>Family-friendly games teaching Jain Dharma, Ahimsa, and the 24 Tirthankaras through interactive challenges like Chaubisi Merge and Karma Path.</p>
+                <div class="card-actions">
+                    <a class="btn btn-primary" href="./jain-games/">Visit Page</a>
+                    <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=app.jain.games" target="_blank" rel="noopener">Google Play</a>
+                </div>
+            </article>
 
-        <a class="button"
-           href="https://play.google.com/store/apps/details?id=com.anuj.ringtones.jainringtones">
-           Download on Google Play
-        </a>
+            <article class="card" style="--card-accent: #f4c977;">
+                <div class="card-top">
+                    <div class="icon" aria-hidden="true">📖</div>
+                    <div>
+                        <div class="card-category">Books &amp; Devotion</div>
+                        <h2>Jain Stavan</h2>
+                    </div>
+                </div>
+                <p>A complete digital prayer library of Jain Stavans, Bhajans, Chaityavandan, and Samayik prayers with Hindi, Gujarati, and English lyrics.</p>
+                <div class="card-actions">
+                    <a class="btn btn-primary" href="./jain-stavan/">Visit Page</a>
+                    <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=app.jain.stavan" target="_blank" rel="noopener">Google Play</a>
+                </div>
+            </article>
+
+            <article class="card" style="--card-accent: #34d399;">
+                <div class="card-top">
+                    <div class="icon" aria-hidden="true">🏠</div>
+                    <div>
+                        <div class="card-category">Finance &amp; Utility</div>
+                        <h2>Rent Tracker</h2>
+                    </div>
+                </div>
+                <p>All-in-one property and rent management app for landlords and tenants to track properties, dues, deposits, and payment history.</p>
+                <div class="card-actions">
+                    <a class="btn btn-primary" href="./rent-tracker/">Visit Page</a>
+                    <a class="btn btn-ghost" href="https://play.google.com/store/search?q=Rent%20Tracker%20Anuj%20Choudhary&amp;c=apps" target="_blank" rel="noopener">Google Play</a>
+                </div>
+            </article>
+
+            <article class="card" style="--card-accent: #38bdf8;">
+                <div class="card-top">
+                    <div class="icon" aria-hidden="true">💧</div>
+                    <div>
+                        <div class="card-category">Health &amp; Fitness</div>
+                        <h2>Water Reminder</h2>
+                    </div>
+                </div>
+                <p>Daily hydration tracker with personalized water goals, smart reminders, one-tap logging, sleep mode, and easy progress charts.</p>
+                <div class="card-actions">
+                    <a class="btn btn-primary" href="./water-reminder/">Visit Page</a>
+                    <a class="btn btn-ghost" href="https://play.google.com/store/search?q=Water%20Reminder%20Daily%20Tracker%20Anuj%20Choudhary&amp;c=apps" target="_blank" rel="noopener">Google Play</a>
+                </div>
+            </article>
+        </main>
 
         <footer>
-            <p>Developed by Anuj Choudhary</p>
-            <p>© 2026 Jain Ringtones. All rights reserved.</p>
-            <a href="app-ads.txt">Advertising Information</a>
+            <p>© 2026 Anuj Choudhary. All rights reserved.</p>
+            <a href="app-ads.txt">Advertising Information (app-ads.txt)</a>
         </footer>
-    </main>
+    </div>
 </body>
 </html>
